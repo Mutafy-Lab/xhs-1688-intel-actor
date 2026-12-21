@@ -1,0 +1,39 @@
+{
+  "title": "1688 & Xiaohongshu Structured Commerce Intel Input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "platform": {
+      "title": "Target Platform",
+      "type": "string",
+      "enum": ["1688", "xiaohongshu", "shopee_my"],
+      "default": "1688",
+      "description": "Select Asian commerce platform to extract structured JSON from."
+    },
+    "query": {
+      "title": "Search Keyword or Product Term",
+      "type": "string",
+      "default": "magnetic card holder",
+      "description": "English or Chinese search keyword."
+    },
+    "maxItems": {
+      "title": "Max Records (PPE Billed Per Clean Record)",
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1000,
+      "default": 25
+    },
+    "targetCurrency": {
+      "title": "Normalized Output Currency",
+      "type": "string",
+      "enum": ["USD", "MYR", "SGD", "GBP"],
+      "default": "USD"
+    },
+    "canaryMode": {
+      "title": "Health Canary Mode (Free Schema Check)",
+      "type": "boolean",
+      "default": false
+    }
+  },
+  "required": ["platform", "query"]
+}
