@@ -1,0 +1,12 @@
+{
+  "actorSpecification": 1,
+  "name": "asian-commerce-structured-intel",
+  "title": "1688 & Xiaohongshu Structured Commerce Intel (No Cookies · $2/1K · EN/MY/ZH)",
+  "description": "Extract clean, normalized English/Malay/Chinese commerce records (MOQ tiers, RMB->USD/MYR landed estimates, KOL engagement rates) with Pay-Per-Event pricing and built-in canary health checks.",
+  "version": "1.0",
+  "meta": {
+    "templateId": "python-start"
+  },
+  "input": "./INPUT_SCHEMA.json",
+  "dockerfile": "./Dockerfile"
+}
