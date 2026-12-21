@@ -1,0 +1,49 @@
+{
+  "name": "Mutafy 1688 & Xiaohongshu Winner Finder -> Google Sheets",
+  "nodes": [
+    {
+      "id": "1",
+      "name": "Daily Schedule Trigger",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [220, 260],
+      "parameters": {
+        "rule": { "interval": [{ "field": "hours", "hoursInterval": 24 }] }
+      }
+    },
+    {
+      "id": "2",
+      "name": "Run Apify 1688/XHS Structured Intel",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [480, 260],
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/YOUR_ORG~asian-commerce-structured-intel/run-sync-get-dataset-items",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [{ "name": "token", "value": "={{ $env.APIFY_TOKEN }}" }]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\"platform\":\"1688\",\"query\":\"magnetic card holder\",\"maxItems\":25,\"targetCurrency\":\"MYR\"}"
+      }
+    },
+    {
+      "id": "3",
+      "name": "Filter Landed Cost Under MYR 20",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [740, 260],
+      "parameters": {
+        "conditions": {
+          "number": [{ "value1": "={{ $json.est_landed_unit_cost }}", "operation": "smaller", "value2": 20 }]
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Daily Schedule Trigger": { "main": [[{ "node": "Run Apify 1688/XHS Structured Intel", "type": "main", "index": 0 }]] },
+    "Run Apify 1688/XHS Structured Intel": { "main": [[{ "node": "Filter Landed Cost Under MYR 20", "type": "main", "index": 0 }]] }
+  }
+}
